@@ -39,6 +39,7 @@ private:
 
 	LIST_DEC* head;
 	LIST_DEC* tail;
+	unsigned long long Listsize;
 
 public:
 	LinkedList();
@@ -54,10 +55,14 @@ public:
 
 	unsigned long long pull_front();
 	unsigned long long pull_back();
+	unsigned long long pull(unsigned long long position);
+
 	unsigned long long size();
 
 	void display();
 
+	LIST_DEC* getNextNode(LIST_DEC* currentNode);
+	LIST_DEC* getHead();
 
 
 

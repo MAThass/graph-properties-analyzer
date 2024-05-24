@@ -3,7 +3,7 @@
 #include "linkedlist.h"
 #include <time.h>
 
-LinkedList::LinkedList() : head(nullptr), tail(nullptr)  
+LinkedList::LinkedList() : head(nullptr), tail(nullptr), Listsize(0)
 {}
 
 LinkedList::~LinkedList()
@@ -27,6 +27,7 @@ void LinkedList::push_front(unsigned long long value)
 		//newNode->before = tail;
 		head = newNode;
 	}
+	Listsize++;
 }
 
 void LinkedList::push_back(unsigned long long value)
@@ -43,6 +44,7 @@ void LinkedList::push_back(unsigned long long value)
 		newNode->before = tail;
 		tail = newNode;
 	}
+	Listsize++;
 }
 
 void LinkedList::remove_front()
@@ -51,12 +53,18 @@ void LinkedList::remove_front()
 	{
 		return;
 	}
-	else
+	LIST_DEC* temp = head;
+	head = head->next;
+	if (head != nullptr) 
 	{
-		head = head->next;;
-		delete head->before;
 		head->before = nullptr;
 	}
+	else 
+	{
+		tail = nullptr;
+	}
+	delete temp;
+	Listsize--;
 }
 
 void LinkedList::remove_back()
@@ -65,59 +73,54 @@ void LinkedList::remove_back()
 	{
 		return;
 	}
-	else
+	LIST_DEC* temp = tail;
+	tail = tail->before;
+	if (tail != nullptr) 
 	{
-		tail = tail->before;
-		delete tail->next;
 		tail->next = nullptr;
 	}
+	else 
+	{
+		head = nullptr;
+	}
+	delete temp;
+	Listsize--;
 }
 
 void LinkedList::remove(int position)
 {
-	if (position == 0)
+	if (position < 0 || position >= Listsize)
+	{
+		return;
+	}
+
+	if (position == 0) 
 	{
 		remove_front();
 		return;
 	}
+	else if (position == Listsize - 1) 
+	{
+		remove_back();
+		return;
+	}
 
 	LIST_DEC* current = head;
-	int index = 0;
-	while (current != nullptr && index < position)
+	for (int i = 0; i < position; i++) 
 	{
 		current = current->next;
-		index++;
 	}
 
-	if (current == nullptr)
-	{
-		return; // Position is out of bounds
-	}
-
-	if (current->next != nullptr)
-	{
-		current->next->before = current->before;
-	}
-	else
-	{
-		tail = current->before;
-	}
-
-	if (current->before != nullptr)
-	{
-		current->before->next = current->next;
-	}
-	else
-	{
-		head = current->next;
-	}
-
+	current->before->next = current->next;
+	current->next->before = current->before;
 	delete current;
+
+	Listsize--;
 }
 
 void LinkedList::delete_all()
 {
-	LIST_DEC* current = head;
+	/*LIST_DEC* current = head;
 	while (current != nullptr)
 	{
 		LIST_DEC* next = current->next;
@@ -126,18 +129,23 @@ void LinkedList::delete_all()
 	}
 	head = nullptr;
 	tail = nullptr;
+	Listsize = 0;*/
+	while (head != nullptr) {
+		remove_front();
+	}
 }
 
 unsigned long long LinkedList::size()
 {
-	LIST_DEC* current = head;
+	return Listsize;
+	/*LIST_DEC* current = head;
 	int index = 0;
 	while (current != nullptr)
 	{
 		current = current->next;
 		index++;
 	}
-	return index;
+	return index;*/
 }
 
 void LinkedList::display()
@@ -151,3 +159,56 @@ void LinkedList::display()
 	std::cout << "\n";
 }
 
+unsigned long long LinkedList::pull_back()
+{
+	if(tail != nullptr)
+	{
+		return tail->data;
+	}
+	else
+	{
+		return 0;
+	}
+}
+unsigned long long LinkedList::pull_front()
+{
+	if(head != nullptr)
+	{
+		return head->data;
+	}
+	else
+	{
+		return 0;
+	}
+}
+unsigned long long LinkedList::pull(unsigned long long position)
+{
+	if (position == 0)
+	{
+		return pull_front();
+	}
+	LIST_DEC* current = head;
+	unsigned long long index = 0;
+	while (current != nullptr && index < position)
+	{
+		current = current->next;
+		index++;
+	}
+	if (current != nullptr)
+	{
+		return current->data;
+	}
+	else
+	{
+		return -1;
+	}
+}
+
+LIST_DEC* LinkedList::getNextNode(LIST_DEC* currentNode)
+{
+	return currentNode->next;
+}
+LIST_DEC* LinkedList::getHead()
+{
+	return head;
+}
