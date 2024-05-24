@@ -15,4 +15,5 @@ public:
 	unsigned long long pop();
 	unsigned long long peekTop() ;
 	unsigned long long size() ;
+	void display();
 };

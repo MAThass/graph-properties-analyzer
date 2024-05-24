@@ -151,6 +151,7 @@ unsigned long long LinkedList::size()
 void LinkedList::display()
 {
 	LIST_DEC* current = head;
+	std::cout << "head => ";
 	while (current != nullptr)
 	{
 		std::cout << current->data << ",";

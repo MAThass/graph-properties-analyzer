@@ -34,3 +34,9 @@ unsigned long long Stack::size()
 {
 	return stack.size();
 }
+
+
+void Stack::display()
+{
+	stack.display();
+}

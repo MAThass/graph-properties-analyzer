@@ -70,16 +70,16 @@ unsigned long long* Graph::getNeighbords()
 void Graph::degreeSequence()
 {
     unsigned long long numVertex = order;
-    unsigned long long* degreeSequence = new unsigned long long[numVertex];
+    unsigned long long* degreeSequence = new unsigned long long[order];
 
-    for (int i = 0; i < numVertex; i++)
+    for (int i = 0; i < order; i++)
     {
         degreeSequence[i] = graph[i].size();
     }
 
-    sort(degreeSequence, numVertex);
+    sort(degreeSequence, order);
 
-    for (int i = numVertex-1; i >= 0 ; i--)
+    for (unsigned long long i = order; i-- > 0 ;)
     {
         std::cout << degreeSequence[i] << " ";
     }
@@ -103,7 +103,6 @@ void Graph::numberOfComponents()
             numberOfComponents++;
             listVertexOfComponents.push_back(i);
             stack.push(i);
-
             while (stack.size() > 0)
             {
                 currentVertex = stack.pop();
@@ -138,58 +137,6 @@ enum vertexSide
     sideB
 };
 
-//void Graph::bipartiteness() {
-//    bool* visited = new bool[order] {false};
-//    vertexSide* verticesSide = new vertexSide[order]{ noSide };
-//    Stack stack;
-//
-//    for (unsigned long long i = 0; i < listVertexOfComponents->size(); i++) {
-//        LIST_DEC* firstVertexOfComponent = listVertexOfComponents->getHead();
-//
-//        while (firstVertexOfComponent != nullptr) {
-//            unsigned long long startVertex = firstVertexOfComponent->data - 1;
-//            if (!visited[startVertex]) {
-//                stack.push(startVertex);
-//                verticesSide[startVertex] = sideA;
-//
-//                while (stack.size() > 0) {
-//                    unsigned long long currentVertex = stack.pop();
-//
-//                    if (!visited[currentVertex]) {
-//                        visited[currentVertex] = true;
-//                        vertexSide currentSide = verticesSide[currentVertex];
-//
-//                        // Iterate over all neighbors
-//                        LIST_DEC* neighbor = graph[currentVertex].getHead();
-//                        while (neighbor != nullptr) {
-//                            unsigned long long neighborVertex = neighbor->data - 1;
-//
-//                            if (!visited[neighborVertex]) {
-//                                stack.push(neighborVertex);
-//                                verticesSide[neighborVertex] = (currentSide == sideA) ? sideB : sideA;
-//                            }
-//                            else if (verticesSide[neighborVertex] == currentSide) {
-//                                std::cout << "F\n";
-//                                delete[] verticesSide;
-//                                delete[] visited;
-//                                return;
-//                            }
-//
-//                            neighbor = neighbor->next;
-//                        }
-//                    }
-//                }
-//            }
-//
-//            firstVertexOfComponent = firstVertexOfComponent->next;
-//        }
-//    }
-//
-//    delete[] verticesSide;
-//    delete[] visited;
-//    std::cout << "T\n";
-//}
-
 void Graph::bipartiteness()
 {
     bool* visited = new bool[order] {false};
@@ -203,16 +150,31 @@ void Graph::bipartiteness()
         LIST_DEC* firstVertexOfComponent = listVertexOfComponents.getHead();
         if (visited[firstVertexOfComponent->data] == false)
         {
+            currentSide = sideA;
             //find a start of components
             stack.push(firstVertexOfComponent->data);
+
+            //////////////////////////////////////////////
+            std::cout << "STACK push: ";
+            stack.display();
+
+
             while (stack.size() > 0)
             {
                 currentVertex = stack.pop();
+
+                ///////////////////////////////////////////////
+                std::cout << "STACK pop: ";
+                stack.display();
+                std::cout << currentVertex << ": color " << verticesSide[currentVertex] << '\n';
+
                 if (visited[currentVertex] == false)
                 {
                     //find free vertex
                     visited[currentVertex] = true;
                     verticesSide[currentVertex] = currentSide;
+
+                    std::cout << currentVertex << ": color " << verticesSide[currentVertex] << '\n';
 
                     if (currentSide == sideA) //switch side color
                         currentSide = sideB;
@@ -226,7 +188,21 @@ void Graph::bipartiteness()
                         if (visited[neighbor->data - 1] == false)
                         {
                             stack.push(neighbor->data - 1); // -1 beacouse we start from 1 to n
+
+                            ///////////////////////////////////////////////////
+                            std::cout << "STACK push neighbord: ";
+                            stack.display();
+
+
                         }
+
+                        else {
+                            std::cout << "STACK no push neighbord: ";
+                            stack.display();
+                        }
+                        std::cout << neighbor->data - 1 << ": color " <<verticesSide[neighbor->data - 1]<<" -> " <<currentSide << '\n';
+
+
                         if (verticesSide[neighbor->data - 1] == verticesSide[currentVertex])
                         {
                             std::cout << "F\n";
