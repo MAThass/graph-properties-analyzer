@@ -19,18 +19,13 @@ unsigned long long Graph::getOrder()
 	return order;
 }
 
-/*
-void addEdge(int vertex, int neighbor)
-{
-    adjacencyList[vertex].push_back(neighbor);
-}*/
-void Graph::setNeighbordsList()// unsigned long long index)
+void Graph::setNeighbordsList()
 {
     unsigned long long neighbord;
-    
+    unsigned long long numNeigh;
+
     for(int i = 0 ; i < order; i++)
     {
-        unsigned long long numNeigh;
         std::cin >> numNeigh;
 
         for (int j = 0; j < numNeigh; j++)
@@ -101,14 +96,12 @@ void Graph::numberOfComponents()
         {
             //find a start of components
             numberOfComponents++;
-            listVertexOfComponents.push_back(i);
             stack.push(i);
             while (stack.size() > 0)
             {
                 currentVertex = stack.pop();
                 if (visited[currentVertex] == false)
                 {
-                    //find free vertex
                     visited[currentVertex] = true;
 
                     // iterate over all neighbors
@@ -137,172 +130,45 @@ enum vertexSide
     sideB
 };
 
-//void Graph::bipartiteness()
-//{
-//    bool* visited = new bool[order] {false};
-//    vertexSide* verticesSide = new vertexSide[order] {noSide};
-//    vertexSide currentSide = sideA;
-//    unsigned long long currentVertex = 0;
-//    Stack stack;
-//
-//    for (unsigned long long i = 0; i < listVertexOfComponents.size(); i++)
-//    {
-//        LIST_DEC* firstVertexOfComponent = listVertexOfComponents.getHead();
-//        if (visited[firstVertexOfComponent->data] == false)
-//        {
-//            currentSide = sideA;
-//            //find a start of components
-//            stack.push(firstVertexOfComponent->data);
-//
-//            //////////////////////////////////////////////
-//            /*std::cout << "STACK push: ";
-//            stack.display();*/
-//
-//
-//            while (stack.size() > 0)
-//            {
-//                currentVertex = stack.pop();
-//
-//                ///////////////////////////////////////////////
-//                /*std::cout << "STACK pop: ";
-//                stack.display();
-//                std::cout << currentVertex << ": color " << verticesSide[currentVertex] << '\n';*/
-//
-//                if (visited[currentVertex] == false)
-//                {
-//                    //find free vertex
-//                    visited[currentVertex] = true;
-//                    if (verticesSide[currentVertex] == 0)
-//                        verticesSide[currentVertex] = currentSide;
-//
-//                    /////////////////////////////////
-//                    //std::cout << currentVertex << ": color " << verticesSide[currentVertex] << '\n';
-//
-//                    if(verticesSide[currentVertex] == 0)
-//                    {
-//                        if (currentSide == sideA) //switch side color
-//                            currentSide = sideB;
-//                        else
-//                            currentSide = sideA;
-//                    }
-//                    else
-//                    {
-//                        if (verticesSide[currentVertex] == sideA) //switch side color
-//                            currentSide = sideB;
-//                        else
-//                            currentSide = sideA;
-//                    }
-//
-//                    // iterate over all neighbors
-//                    LIST_DEC* neighbor = graph[currentVertex].getHead();
-//                    while (neighbor != nullptr)
-//                    {
-//                        if (visited[neighbor->data - 1] == false)
-//                        {
-//                            stack.push(neighbor->data - 1); // -1 beacouse we start from 1 to n
-//
-//                            ///////////////////////////////////////////////////
-//                           /* std::cout << "STACK push neighbord: ";
-//                            stack.display();*/
-//
-//
-//                        }
-//
-//                        /*else {
-//                            std::cout << "STACK no push neighbord: ";
-//                            stack.display();
-//                        }
-//                        std::cout << neighbor->data - 1 << ": color " <<verticesSide[neighbor->data - 1]<<" -> " <<currentSide << '\n';*/
-//
-//
-//                        if (verticesSide[neighbor->data - 1] == verticesSide[currentVertex])
-//                        {
-//                            std::cout << "F\n";
-//                            delete[] verticesSide;
-//                            delete[] visited;
-//                            return;
-//                        }
-//                        else
-//                        {
-//                            verticesSide[neighbor->data - 1] = currentSide;
-//                        }
-//                        neighbor = neighbor->next;
-//                    }
-//                }
-//            }
-//        }
-//        firstVertexOfComponent = firstVertexOfComponent->next;
-//
-//    }
-//    
-//    delete[] verticesSide;
-//    delete[] visited;
-//
-//    std::cout << "T\n";
-//}
-
-void Graph::bipartiteness() {
-    bool* visited = new bool[order] {false};
+void Graph::bipartiteness()
+{
     vertexSide* verticesSide = new vertexSide[order]{ noSide };
     Stack stack;
-
-    for (unsigned long long i = 0; i < listVertexOfComponents.size(); ++i) 
+    for (unsigned long long i = 0; i < order; ++i)
     {
-        LIST_DEC* firstVertexOfComponent = listVertexOfComponents.getHead();
-        if (!visited[firstVertexOfComponent->data]) 
+        if (verticesSide[i] == noSide)
         {
-            stack.push(firstVertexOfComponent->data);
-            verticesSide[firstVertexOfComponent->data] = sideA;
+            stack.push(i);
+            verticesSide[i] = sideA;
 
             while (stack.size() > 0) 
             {
                 unsigned long long currentVertex = stack.pop();
-
-                if (!visited[currentVertex]) 
+                vertexSide currentSide = verticesSide[currentVertex];
+                vertexSide nextSide = (currentSide == sideA) ? sideB : sideA;
+                // iterate over all neighbors
+                LIST_DEC* neighbor = graph[currentVertex].getHead();
+                while (neighbor != nullptr) 
                 {
-                    visited[currentVertex] = true;
-                    vertexSide currentSide = verticesSide[currentVertex];
-                    vertexSide nextSide = (currentSide == sideA) ? sideB : sideA;
-
-                    // iterate over all neighbors
-                    LIST_DEC* neighbor = graph[currentVertex].getHead();
-                    while (neighbor != nullptr) 
+                    unsigned long long neighborIndex = neighbor->data - 1;
+                
+                    if (verticesSide[neighborIndex] == currentSide)
                     {
-                        unsigned long long neighborIndex = neighbor->data - 1;
-
-                        if (!visited[neighborIndex]) 
-                        {
-                            stack.push(neighborIndex);
-
-                            if (verticesSide[neighborIndex] == noSide) 
-                            {
-                                verticesSide[neighborIndex] = nextSide;
-                            }
-                            else if (verticesSide[neighborIndex] == currentSide) 
-                            {
-                                std::cout << "F\n";
-                                delete[] verticesSide;
-                                delete[] visited;
-                                return;
-                            }
-                        }
-                        else if (verticesSide[neighborIndex] == currentSide) 
-                        {
-                            std::cout << "F\n";
-                            delete[] verticesSide;
-                            delete[] visited;
-                            return;
-                        }
-                        neighbor = neighbor->next;
+                        std::cout << "F\n";
+                        delete[] verticesSide;
+                        return;
                     }
+                    if (verticesSide[neighborIndex] == noSide)// && !visited[neighborIndex] )
+                    {
+                        verticesSide[neighborIndex] = nextSide;
+                        stack.push(neighborIndex);
+                    }   
+                    neighbor = neighbor->next;
                 }
             }
         }
-        firstVertexOfComponent = firstVertexOfComponent->next;
     }
-
     delete[] verticesSide;
-    delete[] visited;
     std::cout << "T\n";
 }
 
@@ -310,24 +176,16 @@ void Graph::eccentricityOfVertices()
 {
     for (unsigned long long i = 0; i < order; i++)
     {
-        unsigned long long* deepLevel = new unsigned long long[order] {0};
-        //deepLevel[i] = 0;
+        unsigned long long* distance = new unsigned long long[order] {0};
         unsigned long long eccentricity = 0;
         bool* visited = new bool[order] {false};
         Queue queue(order);
         visited[i] = true;
         queue.enqueue(i);
-        //std::cout << "add to q " << i << " ";
-        //std::cout << std::endl;
 
         while (queue.size()!=0)
         {
-            int currentVertex = queue.dequeue(); // Dequeue a vertex from the queue
-            //std::cout << "remove to q " << currentVertex << " ";
-            //std::cout << std::endl;
-
-            //std::cout << "Visited " << currentVertex << " "; // Print the visited vertex
-
+            unsigned long long currentVertex = queue.dequeue(); // Dequeue a vertex from the queue
             LIST_DEC* neighbor = graph[currentVertex].getHead();
             while (neighbor != nullptr)
             {
@@ -335,29 +193,18 @@ void Graph::eccentricityOfVertices()
                 if (!visited[neighborIndex])
                 {
                     visited[neighborIndex] = true;
-
-                    deepLevel[neighbor->data - 1] = deepLevel[currentVertex] + 1;
-
+                    distance[neighbor->data - 1] = distance[currentVertex] + 1;
                     queue.enqueue(neighborIndex);
-                   // std::cout << "add to q " << neighborIndex << " ";
-                    
                 }
                 
                 neighbor = neighbor->next;
             }
-            //std::cout << std::endl;
-            
-
-            /*if (queue.size() > eccentricity)
-            {
-                eccentricity = queue.size();
-            }*/
         }
         for (int j = 0; j < order; j++)
         {
-            if (deepLevel[j] > eccentricity)
+            if (distance[j] > eccentricity)
             {
-                eccentricity = deepLevel[j];
+                eccentricity = distance[j];
             }
         }
         delete[] visited;

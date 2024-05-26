@@ -1,5 +1,4 @@
 #include "queue.h"
-//#include "linkedlist.h"
 
 Queue::Queue(unsigned long long size)
 {

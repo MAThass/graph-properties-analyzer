@@ -9,7 +9,6 @@ class Graph
 private:
 	unsigned long long order;
 	LinkedList *graph;
-	LinkedList listVertexOfComponents;
 	//std::list<unsigned long long>* graph;
 public:
 	//Graph() : order(0), graph(nullptr){}

@@ -7,21 +7,21 @@
 #include "linkedlist.h"
 #include "graph.h"
 
-void input(Graph** graphs , int numGraphs)
+void input(Graph** graphs , unsigned long long numGraphs)
 {
     //Graph* graphs = new Graph[numGraphs];
-    for (int i = 0; i < numGraphs; i++)
+    for (unsigned long long i = 0; i < numGraphs; i++)
     {
-        int order;
+        unsigned long long order;
         std::cin >> order;
         graphs[i] = new Graph(order);
         graphs[i]->setNeighbordsList();
     }
 }
 
-void do_tasks(Graph** graphs, int numGraphs)
+void do_tasks(Graph** graphs, unsigned long long numGraphs)
 {
-    for (int i = 0; i < numGraphs; i++)
+    for (unsigned long long i = 0; i < numGraphs; i++)
     {
         graphs[i]->degreeSequence();
         graphs[i]->numberOfComponents();
@@ -30,13 +30,13 @@ void do_tasks(Graph** graphs, int numGraphs)
         //graphs[i]->planarity();
         //graphs[i]->verticesColours();
         //graphs[i]->numberOfDifferent_C4_Subgraphs();
-        //graphs[i]->numberOfTheGraphComplement_sEdges();
+        graphs[i]->numberOfTheGraphComplement_sEdges();
     }
 }
 
-void delete_memory(Graph** graphs, int numGraphs)
+void delete_memory(Graph** graphs, unsigned long long numGraphs)
 {
-    for (int i = 0; i < numGraphs; i++)
+    for (unsigned long long i = 0; i < numGraphs; i++)
     {
         delete graphs[i];
     }
@@ -48,7 +48,7 @@ int main()
 
     _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
  
-    int number_of_graphs=0;
+    unsigned long long number_of_graphs=0;
     std::cin >> number_of_graphs;
     Graph** graphs = new Graph*[number_of_graphs];
     input(graphs, number_of_graphs);
