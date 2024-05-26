@@ -2,6 +2,7 @@
 #include "linkedlist.h"
 #include "my_algorithm.h"
 #include "stack.h"
+#include "queue.h"
 
 class Graph
 {

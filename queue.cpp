@@ -1,34 +1,63 @@
 #include "queue.h"
-#include "linkedlist.h"
+//#include "linkedlist.h"
 
-Queue::Queue()
+Queue::Queue(unsigned long long size)
 {
-
+    array = new unsigned long long[size];
+    maxSize = size;
+    front = 0;
+    rear = -1;
+    counter = 0;
 }
 
 Queue::~Queue()
 {
-
+    delete[] array;
 }
 
-void Queue::push(unsigned long long value)
+void Queue::enqueue(unsigned long long value)
 {
-	queue.push_back(value);
+    rear = (rear + 1) % maxSize;
+    array[rear] = value;
+    counter++;
 }
 
-unsigned long long Queue::pop()
+unsigned long long Queue::dequeue()
 {
-	unsigned long long value = queue.pull_front();
-	queue.remove_front();
-	return value;
-}
+    unsigned long long value = array[front];
+    front = (front + 1) % maxSize;
+    counter--;
 
-LIST_DEC* Queue::front()
+    return value;
+}
+unsigned long long Queue::peek() 
 {
-	return queue.getHead();
+
+    return array[front];
 }
 
 unsigned long long Queue::size()
 {
-	return queue.size();
+    return counter;
 }
+//void Queue::push(unsigned long long value)
+//{
+//	queue.push_back(value);
+//}
+//
+//unsigned long long Queue::pop()
+//{
+//	unsigned long long value = queue.pull_front();
+//	queue.remove_front();
+//	return value;
+//}
+//
+//LIST_DEC* Queue::front()
+//{
+//	return queue.getHead();
+//}
+//
+//unsigned long long Queue::size()
+//{
+//	return queue.size();
+//}

@@ -23,10 +23,10 @@ void do_tasks(Graph** graphs, int numGraphs)
 {
     for (int i = 0; i < numGraphs; i++)
     {
-        //graphs[i]->degreeSequence();
+        graphs[i]->degreeSequence();
         graphs[i]->numberOfComponents();
         graphs[i]->bipartiteness();
-        //graphs[i]->eccentricityOfVertices();
+        graphs[i]->eccentricityOfVertices();
         //graphs[i]->planarity();
         //graphs[i]->verticesColours();
         //graphs[i]->numberOfDifferent_C4_Subgraphs();
