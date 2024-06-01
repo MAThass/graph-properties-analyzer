@@ -1,29 +1,50 @@
 #include "queue.h"
 
-Queue::Queue(unsigned long long size)
+Queue::Queue() : array(100, 0)
 {
-    array = new unsigned long long[size];
+    maxSize = array.getCapacity();
+    front = 0;
+    rear = 0;
+    counter = 0;
+}
+
+Queue::Queue(unsigned long long size) : array(size,0)
+{
+    //array = new unsigned long long[size];
     maxSize = size;
     front = 0;
-    rear = -1;
+    rear = 0;
     counter = 0;
 }
 
 Queue::~Queue()
 {
-    delete[] array;
+   // delete[] array;
 }
 
 void Queue::enqueue(unsigned long long value)
 {
+    //rear = (rear + 1) % maxSize;
+    ////array[rear] = value;
+    //array.setElement(rear, value);
+    //maxSize=
+    array.push_back(value);
+    maxSize = array.getCapacity();
     rear = (rear + 1) % maxSize;
-    array[rear] = value;
     counter++;
+
+   /* array.push_back(value);
+    if (counter != 0) 
+    {
+        rear++;
+    }
+    counter++;*/
 }
 
 unsigned long long Queue::dequeue()
 {
     unsigned long long value = array[front];
+    //front++;// 
     front = (front + 1) % maxSize;
     counter--;
 
