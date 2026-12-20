@@ -30,13 +30,13 @@ d v1 v2 ... vd       for each of the n vertices: its degree, then the numbers of
 
 ## Build
 
-The project is a Visual Studio solution (`aids_proj_3.sln`). Open it in Visual Studio and build. In Debug builds it uses the MSVC CRT debug heap (`crtdbg.h`) to report memory leaks, so building it with GCC or Clang needs those lines removed first.
+The project is a Visual Studio solution (`graph_analyzer.sln`). Open it in Visual Studio and build. In Debug builds it uses the MSVC CRT debug heap (`crtdbg.h`) to report memory leaks, so building it with GCC or Clang needs those lines removed first.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `aids_proj_3.cpp` | Input, running the tasks, freeing memory |
+| `main.cpp` | Input, running the tasks, freeing memory |
 | `graph.h/.cpp` | Graph class and all algorithms |
 | `vector`, `linkedlist`, `stack`, `stack_vector`, `stack_list`, `queue` | My own data structures |
 | `my_algorithm.h/.cpp` | Quicksort, merge sort, helper functions |

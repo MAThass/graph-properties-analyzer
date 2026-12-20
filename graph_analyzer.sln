@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.7.34031.279
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "aids_proj_3", "aids_proj_3.vcxproj", "{810B4CA0-4F4D-4F84-BFE7-885FA8F1F109}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "graph_analyzer", "graph_analyzer.vcxproj", "{810B4CA0-4F4D-4F84-BFE7-885FA8F1F109}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

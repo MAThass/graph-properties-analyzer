@@ -22,7 +22,7 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{810b4ca0-4f4d-4f84-bfe7-885fa8f1f109}</ProjectGuid>
-    <RootNamespace>aidsproj3</RootNamespace>
+    <RootNamespace>graphanalyzer</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -127,7 +127,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="aids_proj_3.cpp" />
+    <ClCompile Include="main.cpp" />
     <ClCompile Include="graph.cpp" />
     <ClCompile Include="linkedlist.cpp" />
     <ClCompile Include="my_algorithm.cpp" />
